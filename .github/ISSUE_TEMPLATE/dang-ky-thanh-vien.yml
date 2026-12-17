@@ -1,0 +1,46 @@
+name: "Đăng ký thành viên Đội A (EventHub)"
+description: "Điền thông tin để được thêm vào repo EventHub-TeamA và phân quyền theo tổ (E1–E5)."
+title: "[Đăng ký] "
+labels: ["dang-ky-thanh-vien"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Chào bạn! Điền nhanh 3 mục dưới đây rồi bấm **Submit new issue**.
+        GitHub sẽ tự ghi nhận đúng **@username** của bạn để trưởng đội thêm quyền vào repo và gán vào `.github/CODEOWNERS`.
+  - type: dropdown
+    id: group
+    attributes:
+      label: "Tổ của bạn"
+      description: "Chọn đúng tổ từ E1 đến E5"
+      options:
+        - "E1 – Sự kiện"
+        - "E2 – Người dự"
+        - "E3 – Đăng ký"
+        - "E4 – Vé & Điểm danh"
+        - "E5 – Giao diện (FE)"
+    validations:
+      required: true
+  - type: input
+    id: fullname
+    attributes:
+      label: "Họ và tên"
+      placeholder: "Ví dụ: Phạm Minh Hoàng"
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: "Vai trò trong tổ"
+      options:
+        - "Thành viên"
+        - "Nhóm trưởng"
+    validations:
+      required: true
+  - type: input
+    id: radmin
+    attributes:
+      label: "IP Radmin VPN (nếu phụ trách chạy máy chủ/mock của tổ)"
+      placeholder: "Ví dụ: 26.xxx.xxx.xxx (có thể bỏ trống nếu không giữ máy)"
+    validations:
+      required: false

@@ -2,6 +2,8 @@
 
 Kho mã nguồn chung của **Đội A – EventHub** gồm 5 dịch vụ độc lập theo nguyên tắc **Database per Service** (mỗi dịch vụ BE sở hữu CSDL riêng, các nhóm chỉ giao tiếp qua HTTP API).
 
+> **Đăng ký vào repo (21 thành viên E1–E5):** bấm vào [link điền form đăng ký thành viên](https://github.com/Chieenslee/EventHub-TeamA/issues/new?template=dang-ky-thanh-vien.yml) hoặc xem danh sách tại [Issue #1](https://github.com/Chieenslee/EventHub-TeamA/issues/1).
+
 ## 1. Cấu trúc thư mục & Phân quyền
 
 | Thư mục | Nhóm phụ trách | Vai trò | Cổng mặc định |
