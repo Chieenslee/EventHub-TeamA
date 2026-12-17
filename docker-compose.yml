@@ -1,0 +1,17 @@
+services:
+  postgres-e1:
+    image: postgres:16-alpine
+    container_name: eventhub_e1_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-eventhub_e1}
+    ports:
+      - "5432:5432"
+    volumes:
+      - e1_pgdata:/var/lib/postgresql/data
+      - ./e1-events/migrations/001_init_events.sql:/docker-entrypoint-initdb.d/001_init_events.sql:ro
+      - ./e1-events/migrations/seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+
+volumes:
+  e1_pgdata:

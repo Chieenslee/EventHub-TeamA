@@ -1,0 +1,57 @@
+name: EventHub TeamA CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  validate-contracts-and-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check no .env committed
+        run: |
+          if find . -name ".env" -o -name ".env.*" ! -name ".env.example" | grep -q .; then
+            echo "ERROR: Forbidden .env file detected in repository!"
+            exit 1
+          fi
+      - name: Validate OpenAPI contracts
+        run: |
+          pip install pyyaml
+          python - <<'EOF'
+          import glob, yaml
+          for path in sorted(glob.glob("contracts/*/openapi.yaml")):
+              spec = yaml.safe_load(open(path, encoding="utf-8"))
+              assert str(spec.get("openapi", "")).startswith("3.0"), f"Invalid OpenAPI version in {path}"
+              schemas = spec.get("components", {}).get("schemas", {})
+              def check_refs(obj):
+                  if isinstance(obj, dict):
+                      if "$ref" in obj:
+                          name = obj["$ref"].split("/")[-1]
+                          assert name in schemas, f"Missing schema {name} in {path}"
+                      for v in obj.values():
+                          check_refs(v)
+                  elif isinstance(obj, list):
+                      for v in obj:
+                          check_refs(v)
+              check_refs(spec)
+              print(f"OK: {path} (paths={list(spec['paths'].keys())})")
+          EOF
+
+  test-e1-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install E1 dependencies
+        run: pip install -r e1-events/requirements.txt
+      - name: Run E1 pytest suite
+        working-directory: e1-events
+        run: pytest -v

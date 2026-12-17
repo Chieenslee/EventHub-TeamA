@@ -1,0 +1,23 @@
+# Phân quyền duyệt Pull Request theo từng nhóm của Đội A - EventHub
+# Chủ repo / Trưởng đội mặc định
+* @Chieenslee
+
+# Cấu hình GitHub, CI/CD và hợp đồng API dùng chung
+/.github/ @Chieenslee
+/contracts/ @Chieenslee
+
+# Quyền từng nhóm (thêm tài khoản GitHub thành viên nhóm tương ứng khi mời vào repo)
+/e1-events/ @Chieenslee
+# Ví dụ thêm thành viên E1: /e1-events/ @Chieenslee @member-e1-2 @member-e1-3
+
+/e2-attendees/ @Chieenslee
+# Thay bằng trưởng nhóm E2: /e2-attendees/ @truong-nhom-e2 @Chieenslee
+
+/e3-registrations/ @Chieenslee
+# Thay bằng trưởng nhóm E3: /e3-registrations/ @truong-nhom-e3 @Chieenslee
+
+/e4-tickets/ @Chieenslee
+# Thay bằng trưởng nhóm E4: /e4-tickets/ @truong-nhom-e4 @Chieenslee
+
+/e5-frontend/ @Chieenslee
+# Thay bằng trưởng nhóm E5: /e5-frontend/ @truong-nhom-e5 @Chieenslee

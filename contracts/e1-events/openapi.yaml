@@ -1,0 +1,219 @@
+openapi: 3.0.3
+info:
+  title: EventHub - Dịch vụ Sự kiện (E1)
+  version: 1.0.0
+  description: >-
+    Hợp đồng API chuẩn OpenAPI 3.0.3 của Nhóm E1 (Sự kiện) thuộc Đội A - EventHub
+    (FIT4110 - Lab Buổi 2). Phục vụ các nhóm tiêu thụ E5 (Màn hình), E3 (Đăng ký)
+    và E2 (Người dự).
+servers:
+  - url: http://26.154.12.113:4010
+    description: Mock server Prism trên Radmin VPN nhóm E1
+  - url: http://localhost:4010
+    description: Mock server Prism chạy cục bộ
+paths:
+  /health:
+    get:
+      summary: Kiểm tra tình trạng dịch vụ E1
+      responses:
+        '200':
+          description: Dịch vụ đang hoạt động bình thường
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+              example:
+                status: ok
+  /v1/events:
+    get:
+      summary: Lấy danh sách sự kiện
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: Lọc sự kiện theo trạng thái mở/đóng đăng ký
+          schema:
+            type: string
+            enum: [OPEN, CLOSED]
+      responses:
+        '200':
+          description: Danh sách sự kiện hiện có
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventList'
+              example:
+                items:
+                  - id: evt-1
+                    name: Phiên khai mạc EventHub
+                    capacity: 100
+                    remainingSeats: 42
+                    startTime: '2026-12-20T08:00:00+07:00'
+                    location: Hội trường lớn GD1
+                    status: OPEN
+                  - id: evt-2
+                    name: Workshop REST API
+                    capacity: 50
+                    remainingSeats: 12
+                    startTime: '2026-12-20T13:30:00+07:00'
+                    location: Phòng Lab 302
+                    status: OPEN
+        '400':
+          description: Tham số lọc status không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              example:
+                code: INVALID_QUERY
+                message: Giá trị status chỉ nhận OPEN hoặc CLOSED
+                requestId: req-4001
+    post:
+      summary: Tạo sự kiện mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventInput'
+            example:
+              name: Workshop OpenAPI E1
+              capacity: 50
+              startTime: '2026-12-20T08:30:00+07:00'
+              location: Hội trường GD1
+      responses:
+        '201':
+          description: Đã tạo sự kiện mới thành công
+          headers:
+            Location:
+              description: Đường dẫn tài nguyên vừa tạo
+              schema:
+                type: string
+                example: /v1/events/evt-3
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+              example:
+                id: evt-3
+                name: Workshop OpenAPI E1
+                capacity: 50
+                remainingSeats: 50
+                startTime: '2026-12-20T08:30:00+07:00'
+                location: Hội trường GD1
+                status: OPEN
+        '400':
+          description: Dữ liệu đầu vào không hợp lệ (thiếu name hoặc capacity sai kiểu)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              example:
+                code: INVALID_NAME
+                message: Trường 'name' bắt buộc, là chuỗi 1-100 ký tự
+                requestId: req-4002
+  /v1/events/{id}:
+    get:
+      summary: Xem chi tiết sự kiện theo mã
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Mã định danh sự kiện
+          schema:
+            type: string
+            example: evt-1
+      responses:
+        '200':
+          description: Thông tin chi tiết sự kiện
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+              example:
+                id: evt-1
+                name: Phiên khai mạc EventHub
+                capacity: 100
+                remainingSeats: 42
+                startTime: '2026-12-20T08:00:00+07:00'
+                location: Hội trường lớn GD1
+                status: OPEN
+        '404':
+          description: Không tìm thấy sự kiện với mã đã nhập
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              example:
+                code: EVENT_NOT_FOUND
+                message: Không tìm thấy sự kiện với id đã yêu cầu
+                requestId: req-4041
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          example: ok
+    EventInput:
+      type: object
+      required: [name, capacity]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Workshop OpenAPI E1
+        capacity:
+          type: integer
+          minimum: 1
+          maximum: 10000
+          example: 50
+        startTime:
+          type: string
+          format: date-time
+          example: '2026-12-20T08:30:00+07:00'
+        location:
+          type: string
+          maxLength: 200
+          example: Hội trường GD1
+    Event:
+      allOf:
+        - $ref: '#/components/schemas/EventInput'
+        - type: object
+          required: [id, remainingSeats, status]
+          properties:
+            id:
+              type: string
+              example: evt-3
+            remainingSeats:
+              type: integer
+              minimum: 0
+              example: 50
+            status:
+              type: string
+              enum: [OPEN, CLOSED]
+              example: OPEN
+    EventList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+    ApiError:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code:
+          type: string
+          example: INVALID_NAME
+        message:
+          type: string
+          example: Trường 'name' bắt buộc, là chuỗi 1-100 ký tự
+        requestId:
+          type: string
+          example: req-4002
