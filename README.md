@@ -27,16 +27,16 @@ Kho mã nguồn chung của **Đội A – EventHub** gồm 5 dịch vụ độc
 3. Chỉ sửa các tệp trong thư mục của nhóm mình, chạy test qua hết rồi mở **Pull Request** vào `dev` hoặc `main`.
 4. **Không commit `.env`**. Sao chép `.env.example` thành `.env` trên máy cá nhân để điền chuỗi kết nối DB.
 
-## 3. Chạy nhanh dịch vụ E1 (Python FastAPI)
+## 3. Hướng dẫn chạy từng dịch vụ
 
-```bash
-cd e1-events
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8001 --reload
-```
+Mỗi nhóm tự quản lý code, cách cài đặt và lệnh chạy dịch vụ trong thư mục riêng của mình (xem bảng địa chỉ & cổng kết nối chung tại [`contracts/SERVICES.md`](contracts/SERVICES.md)):
 
-Chạy kiểm thử tự động:
-```bash
-cd e1-events
-pytest -v
-```
+| Nhóm | Thư mục & Hướng dẫn | Cổng mặc định | Tình trạng |
+| :--- | :--- | :---: | :--- |
+| **E1 – Sự kiện** | [`e1-events/README.md`](e1-events/README.md) | `8001` | Đã có khung FastAPI + test |
+| **E2 – Người dự** | [`e2-attendees/README.md`](e2-attendees/README.md) | `8002` | Chờ nhóm E2 đẩy code |
+| **E3 – Đăng ký** | [`e3-registrations/README.md`](e3-registrations/README.md) | `8003` | Chờ nhóm E3 đẩy code |
+| **E4 – Vé & Điểm danh** | [`e4-tickets/README.md`](e4-tickets/README.md) | `8004` | Chờ nhóm E4 đẩy code |
+| **E5 – Màn hình FE** | [`e5-frontend/README.md`](e5-frontend/README.md) | `3000` | Chờ nhóm E5 đẩy code |
+
+> Khi nhóm nào đẩy hợp đồng `openapi.yaml` lên `contracts/<tên-dịch-vụ>/` hoặc mở mock server, hãy cập nhật đường dẫn trong [`contracts/SERVICES.md`](contracts/SERVICES.md) để các nhóm còn lại tra cứu và gọi chéo.
