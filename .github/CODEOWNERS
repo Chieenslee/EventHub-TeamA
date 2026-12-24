@@ -6,18 +6,13 @@
 /.github/ @Chieenslee
 /contracts/ @Chieenslee
 
-# Quyền từng nhóm (thêm tài khoản GitHub thành viên nhóm tương ứng khi mời vào repo)
+# Quyền từng nhóm (cập nhật theo danh sách GitHub thành viên Đội A)
 /e1-events/ @Chieenslee
-# Ví dụ thêm thành viên E1: /e1-events/ @Chieenslee @member-e1-2 @member-e1-3
 
-/e2-attendees/ @Chieenslee
-# Thay bằng trưởng nhóm E2: /e2-attendees/ @truong-nhom-e2 @Chieenslee
+/e2-attendees/ @hpahm @Chieenslee
 
-/e3-registrations/ @Chieenslee
-# Thay bằng trưởng nhóm E3: /e3-registrations/ @truong-nhom-e3 @Chieenslee
+/e3-registrations/ @Thuanvuse @Vanhxyz2810 @minhneee @Chieenslee
 
-/e4-tickets/ @Chieenslee
-# Thay bằng trưởng nhóm E4: /e4-tickets/ @truong-nhom-e4 @Chieenslee
+/e4-tickets/ @doansensei1503-maker @TranDaiHiep2006 @Chieenslee
 
-/e5-frontend/ @Chieenslee
-# Thay bằng trưởng nhóm E5: /e5-frontend/ @truong-nhom-e5 @Chieenslee
+/e5-frontend/ @Dipp22 @Chieenslee
